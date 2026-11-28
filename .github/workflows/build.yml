@@ -1,0 +1,36 @@
+name: Build de APK debug
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Instalar SDK Android
+        run: sdkmanager --install 'platforms;android-37.2' 'build-tools;36.0.0'
+
+      - name: Compilar APK de debug
+        run: ./gradlew assembleDebug
+
+      - name: Publicar APK de debug
+        uses: actions/upload-artifact@v7
+        with:
+          name: toque-fisico-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

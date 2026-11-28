@@ -52,3 +52,11 @@ Se um elemento mudou de lugar no HUD, ajuste o centro correspondente. O círculo
 - `dispatchGesture` usa a fila do sistema. O app pede segmentos de 16 ms, mas a cadência real depende do Android. Toques físicos e outros serviços podem interromper um gesto. Solte os controles e pressione novamente após uma interrupção.
 - O pacote vem de eventos de janela. Ao abrir painéis do sistema, trocar de app ou apagar a tela, pode ser necessário voltar ao app alvo para reativar o perfil.
 - Valide no Tab A9+ com os periféricos que serão usados. Confira WASD diagonal, mais de um botão simultâneo, mouse e scroll, F7/F8, rotação e calibração em tela dividida. Teste também desconexão do dispositivo e mudança de app com um controle pressionado.
+
+## Baixar o APK pelo GitHub Actions
+
+1. Abra a aba **Actions** do repositório e selecione **Build de APK debug**.
+2. Abra uma execução concluída com sucesso para o commit desejado.
+3. Na seção **Artifacts**, baixe **toque-fisico-debug** e extraia `app-debug.apk` do ZIP.
+
+Para iniciar uma execução manual, selecione **Run workflow** e escolha a branch.
