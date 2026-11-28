@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Toque Físico</string>
+    <color name="launcher_background">#0D3128</color>
+    <string name="service_description">Converte teclado e mouse em toques nos aplicativos configurados. O serviço usa o pacote da janela para escolher o perfil e não lê o conteúdo da tela.</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
